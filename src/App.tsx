@@ -3,6 +3,7 @@ import { Hero } from './components/Hero'
 import { About } from './components/About'
 import { Stack } from './components/Stack'
 import { Experience } from './components/Experience'
+import { Projects } from './components/Projects'
 
 export function App() {
   return (
@@ -14,6 +15,7 @@ export function App() {
         <About />
         <Stack />
         <Experience />
+        <Projects />
       </main>
     </>
   )
