@@ -3,15 +3,18 @@ import { faFolderOpen, faImage } from '@fortawesome/free-solid-svg-icons'
 import { projects } from '../data/projects'
 import { ProjectCard } from './ProjectCard'
 import { SectionHeading } from './SectionHeading'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export function Projects() {
+  const { copy } = useLanguage()
+
   return (
     <section className="content-section section-shell" id="proyectos" aria-labelledby="projects-title">
       <SectionHeading
         id="projects-title"
-        eyebrow="04 · Proyectos"
-        title="El trabajo merece contexto, no relleno."
-        description="Esta sección está lista para documentar el problema, la solución y la contribución técnica de cada proyecto que decidas publicar."
+        eyebrow={copy.projects.eyebrow}
+        title={copy.projects.title}
+        description={copy.projects.description}
       />
 
       {projects.length > 0 ? (
@@ -25,11 +28,9 @@ export function Projects() {
             <span><FontAwesomeIcon icon={faImage} /></span>
           </div>
           <div>
-            <p className="projects-status">Curaduría en curso</p>
-            <h3>Los casos de estudio llegarán después.</h3>
-            <p>
-              Prefiero publicar proyectos con alcance y participación bien definidos. La estructura ya acepta imágenes, tecnologías, enlaces y una explicación completa de cada caso.
-            </p>
+            <p className="projects-status">{copy.projects.status}</p>
+            <h3>{copy.projects.emptyTitle}</h3>
+            <p>{copy.projects.emptyBody}</p>
           </div>
         </div>
       )}

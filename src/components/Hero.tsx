@@ -1,36 +1,39 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faBriefcase, faEnvelope, faLocationDot } from '@fortawesome/free-solid-svg-icons'
 import { profile } from '../data/portfolio'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export function Hero() {
+  const { copy } = useLanguage()
+
   return (
     <section className="hero section-shell" id="inicio" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <p className="eyebrow"><span aria-hidden="true" /> Full Stack · Web · APIs</p>
+        <p className="eyebrow"><span aria-hidden="true" /> {copy.hero.eyebrow}</p>
         <h1 id="hero-title">
-          Software con estructura.
-          <span> Experiencias que funcionan.</span>
+          {copy.hero.title}
+          <span> {copy.hero.accent}</span>
         </h1>
-        <p className="hero-intro">{profile.intro}</p>
+        <p className="hero-intro">{copy.hero.intro}</p>
         <p className="hero-location">
           <FontAwesomeIcon icon={faLocationDot} aria-hidden="true" />
-          {profile.location}
+          {copy.location}
         </p>
         <div className="hero-actions">
           <a className="button button-primary" href="#experiencia">
             <FontAwesomeIcon icon={faBriefcase} aria-hidden="true" />
-            Ver experiencia
+            {copy.hero.experienceAction}
           </a>
           <a className="button button-secondary" href={`mailto:${profile.email}`}>
             <FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />
-            Hablemos
+            {copy.hero.contactAction}
           </a>
         </div>
       </div>
 
       <div className="hero-visual" aria-hidden="true">
         <div className="signal-card signal-card-top">
-          <span>Frontend</span>
+          <span>{copy.hero.frontend}</span>
           <strong>Angular · React</strong>
         </div>
         <div className="code-window">
@@ -38,7 +41,7 @@ export function Hero() {
           <pre><code><span>const</span> developer = {'{'}{`\n`}  focus: <b>'impact'</b>,{`\n`}  craft: <b>'clean code'</b>,{`\n`}  mindset: <b>'full stack'</b>{`\n`}{'}'}</code></pre>
         </div>
         <div className="signal-card signal-card-bottom">
-          <span>Backend</span>
+          <span>{copy.hero.backend}</span>
           <strong>Django · NestJS</strong>
         </div>
         <div className="hero-orbit" />

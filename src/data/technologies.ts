@@ -21,15 +21,13 @@ export interface Technology {
 }
 
 export interface TechnologyGroup {
-  title: string
-  description: string
+  id: 'frontend' | 'backend' | 'data'
   technologies: Technology[]
 }
 
 export const technologyGroups: TechnologyGroup[] = [
   {
-    title: 'Frontend',
-    description: 'Interfaces web, componentes y experiencias responsivas.',
+    id: 'frontend',
     technologies: [
       { name: 'TypeScript', icon: siTypescript },
       { name: 'Angular', icon: siAngular },
@@ -40,8 +38,7 @@ export const technologyGroups: TechnologyGroup[] = [
     ],
   },
   {
-    title: 'Backend',
-    description: 'Servicios, APIs y lógica de negocio mantenible.',
+    id: 'backend',
     technologies: [
       { name: 'Python', icon: siPython },
       { name: 'Django', icon: siDjango },
@@ -51,8 +48,7 @@ export const technologyGroups: TechnologyGroup[] = [
     ],
   },
   {
-    title: 'Datos e integraciones',
-    description: 'Persistencia, autenticación y conexión con plataformas.',
+    id: 'data',
     technologies: [
       { name: 'PostgreSQL', icon: siPostgresql },
       { name: 'Firebase', icon: siFirebase },

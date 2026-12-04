@@ -5,15 +5,15 @@ Portfolio profesional desarrollado con React, TypeScript y Vite. El contenido pa
 ## Desarrollo local
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ## Validación y compilación
 
 ```bash
-npm run typecheck
-npm run build
+pnpm typecheck
+pnpm build
 ```
 
 ## Añadir proyectos
@@ -28,3 +28,6 @@ npm run build
 - Vite
 - Font Awesome para iconografía de interfaz
 - Simple Icons para SVG de tecnologías
+- Selector de idioma español/inglés con preferencia persistente
+
+El sitio se publica gratuitamente con GitHub Pages mediante el workflow de GitHub Actions incluido en el repositorio.

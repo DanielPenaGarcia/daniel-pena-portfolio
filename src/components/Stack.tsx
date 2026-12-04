@@ -1,23 +1,26 @@
 import { technologyGroups } from '../data/technologies'
 import { BrandIcon } from './BrandIcon'
 import { SectionHeading } from './SectionHeading'
+import { useLanguage } from '../i18n/LanguageContext'
 
 export function Stack() {
+  const { copy } = useLanguage()
+
   return (
     <section className="content-section section-shell" id="stack" aria-labelledby="stack-title">
       <SectionHeading
         id="stack-title"
-        eyebrow="02 · Stack"
-        title="Tecnologías que conecto con intención."
-        description="Herramientas utilizadas en desarrollo de producto, agrupadas por el papel que cumplen dentro del sistema."
+        eyebrow={copy.stack.eyebrow}
+        title={copy.stack.title}
+        description={copy.stack.description}
       />
 
       <div className="stack-grid">
-        {technologyGroups.map((group) => (
-          <article className="stack-group" key={group.title}>
+        {technologyGroups.map((group, groupIndex) => (
+          <article className="stack-group" key={group.id}>
             <div className="stack-group-heading">
-              <h3>{group.title}</h3>
-              <p>{group.description}</p>
+              <h3>{copy.stack.groups[groupIndex].title}</h3>
+              <p>{copy.stack.groups[groupIndex].description}</p>
             </div>
             <ul className="technology-list">
               {group.technologies.map((technology) => (
@@ -31,12 +34,8 @@ export function Stack() {
         ))}
       </div>
 
-      <div className="engineering-strip" aria-label="Prácticas de ingeniería">
-        <span>Ports &amp; Adapters</span>
-        <span>Backend for Frontend</span>
-        <span>APIs REST</span>
-        <span>Procesos asíncronos</span>
-        <span>Revisión de código</span>
+      <div className="engineering-strip" aria-label={copy.stack.practicesLabel}>
+        {copy.stack.practices.map((practice) => <span key={practice}>{practice}</span>)}
       </div>
     </section>
   )
