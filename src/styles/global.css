@@ -160,7 +160,9 @@ h1, h2, h3 { font-family: 'Manrope', sans-serif; }
 
 .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .project-card { overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.project-card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(22rem, .75fr); }
 .project-image-wrap { aspect-ratio: 16 / 10; overflow: hidden; background: #1b1c22; }
+.project-card:only-child .project-image-wrap { aspect-ratio: auto; min-height: 31rem; }
 .project-image-wrap img { width: 100%; height: 100%; object-fit: cover; }
 .project-card-body { padding: 1.5rem; }
 .project-card h3 { margin: 0 0 .6rem; font-size: 1.45rem; }
@@ -216,6 +218,8 @@ h1, h2, h3 { font-family: 'Manrope', sans-serif; }
   .experience-card { grid-column: 2; }
   .projects-empty { grid-template-columns: 1fr; }
   .projects-empty-visual { min-height: 15rem; }
+  .project-card:only-child { grid-template-columns: 1fr; }
+  .project-card:only-child .project-image-wrap { min-height: auto; aspect-ratio: 16 / 10; }
   .contact-section { grid-template-columns: 1fr; }
 }
 
