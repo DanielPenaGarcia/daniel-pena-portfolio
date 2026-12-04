@@ -6,7 +6,7 @@ export function Hero() {
   return (
     <section className="hero section-shell" id="inicio" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <p className="eyebrow"><span aria-hidden="true" /> Disponible para nuevos retos</p>
+        <p className="eyebrow"><span aria-hidden="true" /> Full Stack · Web · APIs</p>
         <h1 id="hero-title">
           Software con estructura.
           <span> Experiencias que funcionan.</span>
