@@ -137,6 +137,23 @@ h1, h2, h3 { font-family: 'Manrope', sans-serif; }
 .engineering-strip { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.2rem; }
 .engineering-strip span { padding: .55rem .8rem; border: 1px solid rgba(255, 51, 78, .25); border-radius: 999px; color: #e4e4e8; background: rgba(255, 51, 78, .07); font-size: .88rem; }
 
+.experience-list { position: relative; display: grid; gap: 1.25rem; }
+.experience-list::before { content: ''; position: absolute; top: 2.5rem; bottom: 2.5rem; left: 2rem; width: 1px; background: linear-gradient(var(--red), rgba(255, 51, 78, .1)); }
+.experience-item { position: relative; display: grid; grid-template-columns: 4rem 12rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.experience-marker { position: relative; z-index: 1; display: grid; place-items: center; width: 4rem; height: 4rem; border: 1px solid rgba(255, 51, 78, .48); border-radius: 1rem; background: var(--background); color: var(--red-soft); font: 800 .9rem 'Manrope', sans-serif; }
+.experience-period { padding-top: 1.25rem; color: #cacad1; font-size: .85rem; font-weight: 700; line-height: 1.5; text-transform: uppercase; letter-spacing: .06em; }
+.experience-card { padding: clamp(1.4rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.experience-card-header { display: flex; justify-content: space-between; gap: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.experience-card-header p { margin: 0 0 .4rem; color: var(--red-soft); font-size: .9rem; font-weight: 700; }
+.experience-card-header p svg { margin-right: .35rem; }
+.experience-card h3 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.8rem); }
+.experience-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: flex-start; gap: .45rem; max-width: 24rem; }
+.experience-tags span { padding: .4rem .65rem; border: 1px solid #3a3b43; border-radius: 999px; color: #d5d5db; background: #0d0e11; font-size: .78rem; white-space: nowrap; }
+.experience-summary { color: var(--text); font-size: 1.05rem; font-weight: 600; line-height: 1.6; }
+.experience-card ul { display: grid; gap: .8rem; margin: 1.25rem 0 0; padding: 0; color: var(--muted); list-style: none; }
+.experience-card li { display: grid; grid-template-columns: 1.2rem 1fr; gap: .55rem; line-height: 1.6; }
+.experience-card li svg { margin-top: .35rem; color: var(--red); font-size: .72rem; }
+
 @media (max-width: 900px) {
   .menu-button { display: grid; place-items: center; }
   .primary-navigation { position: absolute; top: calc(100% + .5rem); right: 0; display: none; flex-direction: column; align-items: stretch; min-width: 13rem; padding: .8rem; border: 1px solid var(--line); border-radius: .8rem; background: #111216; box-shadow: 0 18px 45px rgba(0, 0, 0, .4); }
@@ -150,6 +167,9 @@ h1, h2, h3 { font-family: 'Manrope', sans-serif; }
   .stack-group { min-height: auto; }
   .stack-group-heading { min-height: auto; }
   .technology-list { grid-template-columns: repeat(3, 1fr); }
+  .experience-item { grid-template-columns: 4rem minmax(0, 1fr); }
+  .experience-period { grid-column: 2; grid-row: 1; }
+  .experience-card { grid-column: 2; }
 }
 
 @media (max-width: 560px) {
@@ -165,6 +185,12 @@ h1, h2, h3 { font-family: 'Manrope', sans-serif; }
   .section-heading { margin-bottom: 2.5rem; }
   .profile-facts { grid-template-columns: 1fr; }
   .technology-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .experience-list::before { left: 1.35rem; }
+  .experience-item { grid-template-columns: 2.7rem minmax(0, 1fr); gap: .8rem; }
+  .experience-marker { width: 2.7rem; height: 2.7rem; border-radius: .7rem; font-size: .75rem; }
+  .experience-period { padding-top: .65rem; }
+  .experience-card-header { flex-direction: column; }
+  .experience-tags { justify-content: flex-start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
