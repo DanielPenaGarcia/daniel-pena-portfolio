@@ -5,6 +5,8 @@ import {
   siFirebase,
   siGo,
   siHtml5,
+  siMongodb,
+  siMysql,
   siNestjs,
   siNodedotjs,
   siPostgresql,
@@ -51,6 +53,8 @@ export const technologyGroups: TechnologyGroup[] = [
     id: 'data',
     technologies: [
       { name: 'PostgreSQL', icon: siPostgresql },
+      { name: 'MySQL', icon: siMysql },
+      { name: 'MongoDB', icon: siMongodb },
       { name: 'Firebase', icon: siFirebase },
     ],
   },
